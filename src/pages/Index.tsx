@@ -1,23 +1,27 @@
-import Navigation from "@/components/Navigation";
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Gallery from "@/components/Gallery";
-import Services from "@/components/Services";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
+import WolfNavigation from "@/components/wolf/WolfNavigation";
+import WolfHero from "@/components/wolf/WolfHero";
+import WolfServices from "@/components/wolf/WolfServices";
+import WolfTeam from "@/components/wolf/WolfTeam";
+import WolfGallery from "@/components/wolf/WolfGallery";
+import WolfHours from "@/components/wolf/WolfHours";
+import WolfBooking from "@/components/wolf/WolfBooking";
+import WolfContact from "@/components/wolf/WolfContact";
+import WolfFooter from "@/components/wolf/WolfFooter";
 
 const Index = () => {
   return (
-    <div className="smooth-scroll">
-      <Navigation />
+    <div className="min-h-screen">
+      <WolfNavigation />
       <main>
-        <Hero />
-        <About />
-        <Gallery />
-        <Services />
-        <Contact />
+        <WolfHero />
+        <WolfServices />
+        <WolfTeam />
+        <WolfGallery />
+        <WolfHours />
+        <WolfBooking />
+        <WolfContact />
       </main>
-      <Footer />
+      <WolfFooter />
     </div>
   );
 };
