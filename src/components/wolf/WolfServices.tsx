@@ -61,33 +61,51 @@ const WolfServices = () => {
     <section
       id="servicos"
       ref={sectionRef}
-      className="py-24 md:py-32 bg-secondary"
+      className="py-24 md:py-32 bg-secondary relative overflow-hidden"
     >
-      <div className="container mx-auto px-6">
-        <h2 className="text-5xl md:text-6xl font-bold mb-16 text-center uppercase tracking-tight">
-          Nossos Serviços
-        </h2>
+      {/* Subtle background gradient */}
+      <div className="absolute inset-0 bg-gradient-to-b from-background/50 via-transparent to-background/50 pointer-events-none" />
+      
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="text-center mb-20">
+          <h2 className="text-5xl md:text-7xl font-bold mb-4 uppercase tracking-tighter">
+            Nossos Serviços
+          </h2>
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+            Serviços premium para homens que valorizam qualidade e estilo
+          </p>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
           {services.map((service, index) => {
             const Icon = service.icon;
             return (
               <div
                 key={index}
-                className={`bg-card p-8 rounded-sm border border-border hover:border-primary transition-all duration-500 hover:-translate-y-2 hover:shadow-glow ${
+                className={`group bg-gradient-card p-10 rounded-sm border border-border hover:border-primary transition-all duration-500 hover:-translate-y-3 hover:shadow-glow relative overflow-hidden ${
                   visibleCards[index] ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
                 }`}
               >
-                <div className="mb-6 w-14 h-14 bg-primary/10 rounded-sm flex items-center justify-center">
-                  <Icon className="w-7 h-7 text-primary" strokeWidth={1.5} />
+                {/* Hover effect overlay */}
+                <div className="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                
+                <div className="relative z-10">
+                  <div className="mb-8 w-16 h-16 bg-primary/10 rounded-sm flex items-center justify-center group-hover:bg-primary/20 transition-all duration-500 group-hover:scale-110">
+                    <Icon className="w-8 h-8 text-primary group-hover:rotate-12 transition-transform duration-500" strokeWidth={1.5} />
+                  </div>
+                  <h3 className="text-2xl md:text-3xl font-bold mb-4 uppercase group-hover:text-primary transition-colors duration-300">{service.title}</h3>
+                  <p className="text-muted-foreground mb-6 leading-relaxed text-base">
+                    {service.description}
+                  </p>
+                  <div className="flex items-center justify-between pt-4 border-t border-border/50">
+                    <span className="text-4xl font-headings font-bold text-primary group-hover:scale-110 transition-transform duration-300 inline-block">
+                      {service.price}
+                    </span>
+                    <span className="text-sm text-muted-foreground uppercase tracking-wider">
+                      Por serviço
+                    </span>
+                  </div>
                 </div>
-                <h3 className="text-2xl font-bold mb-3 uppercase">{service.title}</h3>
-                <p className="text-muted-foreground mb-4 leading-relaxed">
-                  {service.description}
-                </p>
-                <span className="text-3xl font-headings font-bold text-primary">
-                  {service.price}
-                </span>
               </div>
             );
           })}

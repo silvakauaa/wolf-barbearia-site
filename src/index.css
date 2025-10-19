@@ -9,22 +9,22 @@ All colors MUST be HSL.
 @layer base {
   :root {
     --background: 210 100% 5%;
-    --foreground: 0 0% 94%;
+    --foreground: 0 0% 98%;
 
-    --card: 216 28% 7%;
-    --card-foreground: 0 0% 94%;
+    --card: 216 28% 8%;
+    --card-foreground: 0 0% 98%;
 
-    --popover: 216 28% 7%;
-    --popover-foreground: 0 0% 94%;
+    --popover: 216 28% 8%;
+    --popover-foreground: 0 0% 98%;
 
     --primary: 220 100% 61%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 216 20% 12%;
-    --secondary-foreground: 0 0% 94%;
+    --secondary: 216 20% 10%;
+    --secondary-foreground: 0 0% 98%;
 
-    --muted: 216 20% 12%;
-    --muted-foreground: 0 0% 63%;
+    --muted: 216 20% 15%;
+    --muted-foreground: 0 0% 65%;
 
     --accent: 220 100% 61%;
     --accent-foreground: 0 0% 100%;
@@ -32,19 +32,22 @@ All colors MUST be HSL.
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 216 20% 20%;
-    --input: 216 20% 20%;
+    --border: 216 20% 18%;
+    --input: 216 28% 12%;
     --ring: 220 100% 61%;
 
-    --radius: 0.5rem;
+    --radius: 0.25rem;
 
-    /* Wolf Barbearia Custom Tokens */
-    --gradient-aurora: linear-gradient(135deg, hsl(220 100% 61% / 0.3) 0%, hsl(210 100% 5%) 50%, hsl(220 100% 61% / 0.2) 100%);
-    --gradient-overlay: linear-gradient(180deg, hsla(210 100% 5% / 0.9) 0%, hsla(210 100% 5% / 0.7) 100%);
-    --shadow-glow: 0 0 40px hsla(220 100% 61% / 0.4);
-    --shadow-elegant: 0 20px 50px -10px hsla(0 0% 0% / 0.5);
-    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-spring: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    /* Wolf Barbearia Professional Tokens */
+    --gradient-aurora: linear-gradient(135deg, hsl(220 100% 61% / 0.25) 0%, hsl(210 100% 5%) 50%, hsl(220 100% 61% / 0.15) 100%);
+    --gradient-overlay: linear-gradient(180deg, hsla(210 100% 5% / 0.95) 0%, hsla(210 100% 5% / 0.85) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(216 28% 9%), hsl(216 28% 7%));
+    --shadow-glow: 0 0 50px hsla(220 100% 61% / 0.5);
+    --shadow-elegant: 0 25px 60px -15px hsla(0 0% 0% / 0.6);
+    --shadow-card: 0 10px 30px -5px hsla(0 0% 0% / 0.4);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
   }
 }
 
@@ -64,23 +67,42 @@ All colors MUST be HSL.
   html {
     scroll-behavior: smooth;
   }
+
+  /* Custom Scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+    border-radius: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.5);
+    border-radius: 4px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary));
+  }
 }
 
 @layer utilities {
   .aurora-blob {
     position: absolute;
     border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.4;
+    filter: blur(100px);
+    opacity: 0.35;
     mix-blend-mode: screen;
     animation: moveBlob 25s infinite alternate ease-in-out;
   }
 
   @keyframes moveBlob {
     0% { transform: translate(0, 0) scale(1); }
-    25% { transform: translate(80px, -50px) scale(1.1); }
-    50% { transform: translate(-30px, 60px) scale(0.9); }
-    75% { transform: translate(100px, 100px) scale(1.2); }
+    25% { transform: translate(100px, -60px) scale(1.15); }
+    50% { transform: translate(-40px, 70px) scale(0.85); }
+    75% { transform: translate(120px, 110px) scale(1.25); }
     100% { transform: translate(0, 0) scale(1); }
   }
 
@@ -117,6 +139,16 @@ All colors MUST be HSL.
     }
   }
 
+  @keyframes shimmer {
+    0% { background-position: -1000px 0; }
+    100% { background-position: 1000px 0; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
   .animate-fade-in-up {
     animation: fadeInUp 0.8s ease-out forwards;
   }
@@ -127,5 +159,20 @@ All colors MUST be HSL.
 
   .animate-scale-in {
     animation: scaleIn 0.6s ease-out forwards;
+  }
+
+  .animate-shimmer {
+    animation: shimmer 3s linear infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--foreground)), hsl(var(--primary)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 }

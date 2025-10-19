@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Instagram } from "lucide-react";
 import barber1 from "@/assets/barber-1.jpg";
 import barber2 from "@/assets/barber-2.jpg";
 
