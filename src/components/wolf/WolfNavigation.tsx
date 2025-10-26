@@ -52,6 +52,14 @@ const WolfNavigation = () => {
                 {item}
               </button>
             ))}
+            <Button
+              variant="default"
+              size="sm"
+              onClick={() => window.location.href = '/admin'}
+              className="bg-accent hover:bg-accent/90 text-accent-foreground font-headings font-semibold uppercase tracking-wider"
+            >
+              Admin
+            </Button>
           </div>
 
           {/* Mobile Menu Button */}
@@ -78,6 +86,14 @@ const WolfNavigation = () => {
                   {item}
                 </button>
               ))}
+              <Button
+                variant="default"
+                size="sm"
+                onClick={() => window.location.href = '/admin'}
+                className="bg-accent hover:bg-accent/90 text-accent-foreground font-headings font-semibold uppercase tracking-wider"
+              >
+                Admin
+              </Button>
             </div>
           </div>
         )}

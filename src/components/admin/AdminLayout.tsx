@@ -8,7 +8,8 @@ import {
   Menu, 
   X,
   LogOut,
-  Home
+  Home,
+  Settings
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -25,6 +26,7 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
     { icon: Scissors, label: 'Serviços', path: '/admin/services' },
     { icon: Calendar, label: 'Agendamentos', path: '/admin/appointments' },
     { icon: Users, label: 'Barbeiros', path: '/admin/barbers' },
+    { icon: Settings, label: 'Configurações', path: '/admin/settings' },
   ];
 
   return (

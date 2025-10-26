@@ -200,6 +200,93 @@ const AdminDashboard = () => {
             </CardContent>
           </Card>
         </div>
+
+        {/* Quick Actions & Insights */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <Card className="bg-card border-border">
+            <CardHeader>
+              <CardTitle className="text-foreground">Próximos Agendamentos</CardTitle>
+              <p className="text-sm text-muted-foreground">Hoje e amanhã</p>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                <div className="flex justify-between items-center py-2 border-b border-border/50">
+                  <div>
+                    <p className="font-semibold text-foreground">João Silva</p>
+                    <p className="text-sm text-muted-foreground">Corte + Barba</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="font-bold text-accent">14:30</p>
+                    <p className="text-xs text-muted-foreground">Hoje</p>
+                  </div>
+                </div>
+                <div className="flex justify-between items-center py-2 border-b border-border/50">
+                  <div>
+                    <p className="font-semibold text-foreground">Pedro Costa</p>
+                    <p className="text-sm text-muted-foreground">Corte Social</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="font-bold text-accent">15:00</p>
+                    <p className="text-xs text-muted-foreground">Hoje</p>
+                  </div>
+                </div>
+                <div className="flex justify-between items-center py-2">
+                  <div>
+                    <p className="font-semibold text-foreground">Carlos Mendes</p>
+                    <p className="text-sm text-muted-foreground">Barba Completa</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="font-bold text-accent">09:00</p>
+                    <p className="text-xs text-muted-foreground">Amanhã</p>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="bg-card border-border">
+            <CardHeader>
+              <CardTitle className="text-foreground">Análise de Performance</CardTitle>
+              <p className="text-sm text-muted-foreground">Indicadores do mês</p>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                <div>
+                  <div className="flex justify-between mb-2">
+                    <span className="text-sm text-muted-foreground">Taxa de Ocupação</span>
+                    <span className="text-sm font-bold text-accent">87%</span>
+                  </div>
+                  <div className="w-full bg-muted rounded-full h-2">
+                    <div className="bg-accent h-2 rounded-full" style={{ width: '87%' }}></div>
+                  </div>
+                </div>
+                <div>
+                  <div className="flex justify-between mb-2">
+                    <span className="text-sm text-muted-foreground">Satisfação do Cliente</span>
+                    <span className="text-sm font-bold text-accent">94%</span>
+                  </div>
+                  <div className="w-full bg-muted rounded-full h-2">
+                    <div className="bg-accent h-2 rounded-full" style={{ width: '94%' }}></div>
+                  </div>
+                </div>
+                <div>
+                  <div className="flex justify-between mb-2">
+                    <span className="text-sm text-muted-foreground">Taxa de Retorno</span>
+                    <span className="text-sm font-bold text-accent">76%</span>
+                  </div>
+                  <div className="w-full bg-muted rounded-full h-2">
+                    <div className="bg-accent h-2 rounded-full" style={{ width: '76%' }}></div>
+                  </div>
+                </div>
+                <div className="pt-4 border-t border-border/50">
+                  <p className="text-xs text-muted-foreground">
+                    💡 <span className="text-foreground font-semibold">Insight:</span> Clientes preferem horários entre 14h-18h. Considere otimizar a escala nesse período.
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
       </div>
     </AdminLayout>
   );

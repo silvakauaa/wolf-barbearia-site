@@ -48,6 +48,7 @@ const AdminAppointments = () => {
         variant: 'default' as const,
         icon: AlertCircle,
         label: 'Confirmado',
+        className: '',
       },
       completed: {
         variant: 'default' as const,
@@ -59,6 +60,7 @@ const AdminAppointments = () => {
         variant: 'destructive' as const,
         icon: XCircle,
         label: 'Cancelado',
+        className: '',
       },
     };
 

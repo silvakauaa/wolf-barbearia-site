@@ -17,11 +17,19 @@ const timeSlots = [
   "17:00", "17:30", "18:00", "18:30", "19:00", "19:30"
 ];
 
+const paymentMethods = [
+  { id: 'dinheiro', label: 'Dinheiro', icon: '💵' },
+  { id: 'pix', label: 'PIX', icon: '📱' },
+  { id: 'credito', label: 'Cartão de Crédito', icon: '💳' },
+  { id: 'debito', label: 'Cartão de Débito', icon: '💳' },
+];
+
 const WolfBooking = () => {
   const [date, setDate] = useState<Date>();
   const [selectedTime, setSelectedTime] = useState<string>("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
+  const [paymentMethod, setPaymentMethod] = useState<string>("");
   const { toast } = useToast();
 
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -48,10 +56,20 @@ const WolfBooking = () => {
         return;
       }
 
+      if (!paymentMethod) {
+        toast({
+          title: "Erro",
+          description: "Selecione uma forma de pagamento",
+          variant: "destructive",
+        });
+        return;
+      }
+
       const validation = bookingSchema.parse({ name, phone: phone.replace(/\D/g, "") });
       
       const formattedDate = date.toLocaleDateString("pt-BR");
-      const message = `Olá! Gostaria de agendar um horário na Wolf Barbearia:\n\nNome: ${validation.name}\nData: ${formattedDate}\nHorário: ${selectedTime}\nTelefone: ${phone}`;
+      const selectedPayment = paymentMethods.find(p => p.id === paymentMethod);
+      const message = `Olá! Gostaria de agendar um horário na Wolf Barbearia:\n\nNome: ${validation.name}\nData: ${formattedDate}\nHorário: ${selectedTime}\nTelefone: ${phone}\nForma de Pagamento: ${selectedPayment?.label}`;
       const whatsappUrl = `https://wa.me/556399198437?text=${encodeURIComponent(message)}`;
       
       window.open(whatsappUrl, "_blank");
@@ -65,6 +83,7 @@ const WolfBooking = () => {
       setPhone("");
       setDate(undefined);
       setSelectedTime("");
+      setPaymentMethod("");
     } catch (error) {
       if (error instanceof z.ZodError) {
         toast({
@@ -182,6 +201,28 @@ const WolfBooking = () => {
                     onChange={handlePhoneChange}
                     className="bg-background/80 border-border/50 focus:border-primary transition-colors h-12"
                   />
+                  
+                  {/* Payment Method Selection */}
+                  <div className="space-y-3">
+                    <p className="text-sm text-muted-foreground uppercase tracking-wider">Forma de Pagamento</p>
+                    <div className="grid grid-cols-2 gap-3">
+                      {paymentMethods.map((method) => (
+                        <button
+                          key={method.id}
+                          onClick={() => setPaymentMethod(method.id)}
+                          className={`py-3 px-4 rounded-sm border-2 font-headings font-bold transition-all duration-300 flex items-center justify-center gap-2 ${
+                            paymentMethod === method.id
+                              ? "border-primary bg-primary text-primary-foreground scale-105"
+                              : "border-border/50 hover:border-primary hover:bg-primary/10 hover:scale-105"
+                          }`}
+                        >
+                          <span>{method.icon}</span>
+                          <span className="text-xs">{method.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
                   <Button
                     onClick={handleSubmit}
                     className="w-full bg-primary hover:bg-primary/90 hover:scale-105 text-primary-foreground uppercase tracking-wider font-headings font-semibold h-12 shadow-glow transition-all duration-300"
