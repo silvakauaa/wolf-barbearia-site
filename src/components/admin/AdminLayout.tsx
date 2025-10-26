@@ -1,4 +1,4 @@
-import { ReactNode, useState } from 'react';
+import { ReactNode, useState, useEffect } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { 
   LayoutDashboard, 
@@ -9,9 +9,12 @@ import {
   X,
   LogOut,
   Home,
-  Settings
+  Settings,
+  ListOrdered,
+  UserCog
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useToast } from '@/hooks/use-toast';
 
 interface AdminLayoutProps {
   children: ReactNode;
@@ -20,14 +23,33 @@ interface AdminLayoutProps {
 const AdminLayout = ({ children }: AdminLayoutProps) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const navigate = useNavigate();
+  const { toast } = useToast();
+
+  useEffect(() => {
+    const isAuthenticated = localStorage.getItem('adminAuthenticated');
+    if (isAuthenticated !== 'true') {
+      navigate('/admin/login');
+    }
+  }, [navigate]);
 
   const menuItems = [
     { icon: LayoutDashboard, label: 'Dashboard', path: '/admin' },
-    { icon: Scissors, label: 'Serviços', path: '/admin/services' },
+    { icon: ListOrdered, label: 'Fila', path: '/admin/queue' },
     { icon: Calendar, label: 'Agendamentos', path: '/admin/appointments' },
+    { icon: UserCog, label: 'Clientes', path: '/admin/clients' },
     { icon: Users, label: 'Barbeiros', path: '/admin/barbers' },
+    { icon: Scissors, label: 'Serviços', path: '/admin/services' },
     { icon: Settings, label: 'Configurações', path: '/admin/settings' },
   ];
+
+  const handleLogout = () => {
+    localStorage.removeItem('adminAuthenticated');
+    toast({
+      title: 'Logout realizado',
+      description: 'Até logo!',
+    });
+    navigate('/admin/login');
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -96,6 +118,7 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
             <Button
               variant="ghost"
               className="w-full justify-start text-destructive hover:text-destructive hover:bg-destructive/10"
+              onClick={handleLogout}
             >
               <LogOut className="h-5 w-5 mr-3" />
               Sair

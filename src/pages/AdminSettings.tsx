@@ -18,6 +18,9 @@ const AdminSettings = () => {
     appId: '',
   });
   const [isConnected, setIsConnected] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const { toast } = useToast();
 
   useEffect(() => {
@@ -89,6 +92,49 @@ const AdminSettings = () => {
     });
   };
 
+  const handlePasswordChange = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    const savedPassword = localStorage.getItem('adminPassword') || 'admin123';
+    
+    if (currentPassword !== savedPassword) {
+      toast({
+        title: 'Erro',
+        description: 'Senha atual incorreta',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      toast({
+        title: 'Erro',
+        description: 'As senhas não coincidem',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    if (newPassword.length < 6) {
+      toast({
+        title: 'Erro',
+        description: 'A senha deve ter pelo menos 6 caracteres',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    localStorage.setItem('adminPassword', newPassword);
+    setCurrentPassword('');
+    setNewPassword('');
+    setConfirmPassword('');
+
+    toast({
+      title: 'Senha alterada',
+      description: 'Sua senha foi atualizada com sucesso',
+    });
+  };
+
   return (
     <AdminLayout>
       <div className="space-y-6">
@@ -98,9 +144,10 @@ const AdminSettings = () => {
         </div>
 
         <Tabs defaultValue="firebase" className="w-full">
-          <TabsList className="grid w-full grid-cols-3 lg:w-[400px]">
+          <TabsList className="grid w-full grid-cols-4 lg:w-[500px]">
             <TabsTrigger value="firebase">Firebase</TabsTrigger>
             <TabsTrigger value="payments">Pagamentos</TabsTrigger>
+            <TabsTrigger value="security">Segurança</TabsTrigger>
             <TabsTrigger value="general">Geral</TabsTrigger>
           </TabsList>
 
@@ -292,6 +339,57 @@ const AdminSettings = () => {
                     </div>
                   </div>
                 </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="security" className="space-y-4">
+            <Card className="bg-card border-border">
+              <CardHeader>
+                <CardTitle className="text-foreground">Alterar Senha do Painel</CardTitle>
+                <CardDescription>
+                  Altere a senha de acesso ao painel administrativo
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <form onSubmit={handlePasswordChange} className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="currentPassword">Senha Atual</Label>
+                    <Input
+                      id="currentPassword"
+                      type="password"
+                      value={currentPassword}
+                      onChange={(e) => setCurrentPassword(e.target.value)}
+                      required
+                      className="bg-background/80 border-border/50"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="newPassword">Nova Senha</Label>
+                    <Input
+                      id="newPassword"
+                      type="password"
+                      value={newPassword}
+                      onChange={(e) => setNewPassword(e.target.value)}
+                      required
+                      className="bg-background/80 border-border/50"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="confirmPassword">Confirmar Nova Senha</Label>
+                    <Input
+                      id="confirmPassword"
+                      type="password"
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      required
+                      className="bg-background/80 border-border/50"
+                    />
+                  </div>
+                  <Button type="submit" className="bg-accent hover:bg-accent/90 text-accent-foreground">
+                    Alterar Senha
+                  </Button>
+                </form>
               </CardContent>
             </Card>
           </TabsContent>

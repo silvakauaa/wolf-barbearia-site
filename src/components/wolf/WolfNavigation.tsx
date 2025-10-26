@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import wolfLogo from "@/assets/wolf-logo.png";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 const WolfNavigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -43,7 +44,7 @@ const WolfNavigation = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
-            {["servicos", "equipe", "galeria", "horarios", "agendamento", "contato"].map((item) => (
+          {["servicos", "equipe", "galeria", "horarios", "agendamento", "contato"].map((item) => (
               <button
                 key={item}
                 onClick={() => scrollToSection(item)}
@@ -52,6 +53,7 @@ const WolfNavigation = () => {
                 {item}
               </button>
             ))}
+            <ThemeToggle />
             <Button
               variant="default"
               size="sm"
@@ -86,14 +88,17 @@ const WolfNavigation = () => {
                   {item}
                 </button>
               ))}
-              <Button
-                variant="default"
-                size="sm"
-                onClick={() => window.location.href = '/admin'}
-                className="bg-accent hover:bg-accent/90 text-accent-foreground font-headings font-semibold uppercase tracking-wider"
-              >
-                Admin
-              </Button>
+              <div className="flex items-center gap-3 pt-2">
+                <ThemeToggle />
+                <Button
+                  variant="default"
+                  size="sm"
+                  onClick={() => window.location.href = '/admin'}
+                  className="flex-1 bg-accent hover:bg-accent/90 text-accent-foreground font-headings font-semibold uppercase tracking-wider"
+                >
+                  Admin
+                </Button>
+              </div>
             </div>
           </div>
         )}
