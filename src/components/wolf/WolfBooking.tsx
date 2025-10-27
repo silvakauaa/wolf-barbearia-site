@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Calendar } from "@/components/ui/calendar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,12 +17,12 @@ const timeSlots = [
   "17:00", "17:30", "18:00", "18:30", "19:00", "19:30"
 ];
 
-const paymentMethods = [
-  { id: 'dinheiro', label: 'Dinheiro', icon: '💵' },
-  { id: 'pix', label: 'PIX', icon: '📱' },
-  { id: 'credito', label: 'Cartão de Crédito', icon: '💳' },
-  { id: 'debito', label: 'Cartão de Débito', icon: '💳' },
-];
+interface PaymentMethod {
+  id: string;
+  label: string;
+  icon: string;
+  active: boolean;
+}
 
 const WolfBooking = () => {
   const [date, setDate] = useState<Date>();
@@ -30,7 +30,25 @@ const WolfBooking = () => {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<string>("");
+  const [paymentMethods, setPaymentMethods] = useState<PaymentMethod[]>([]);
   const { toast } = useToast();
+
+  useEffect(() => {
+    // Load active payment methods from localStorage
+    const savedPayments = localStorage.getItem('paymentMethods');
+    if (savedPayments) {
+      const methods: PaymentMethod[] = JSON.parse(savedPayments);
+      setPaymentMethods(methods.filter(m => m.active));
+    } else {
+      // Default payment methods
+      setPaymentMethods([
+        { id: 'dinheiro', label: 'Dinheiro', icon: '💵', active: true },
+        { id: 'pix', label: 'PIX', icon: '📱', active: true },
+        { id: 'credito', label: 'Cartão de Crédito', icon: '💳', active: true },
+        { id: 'debito', label: 'Cartão de Débito', icon: '💳', active: true },
+      ]);
+    }
+  }, []);
 
   const handlePhoneChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     let value = e.target.value.replace(/\D/g, "");

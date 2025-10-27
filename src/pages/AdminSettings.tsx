@@ -5,8 +5,16 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { Database, Key, Save, TestTube, CheckCircle2 } from 'lucide-react';
+import { Database, Key, Save, TestTube, CheckCircle2, Plus, X } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Switch } from '@/components/ui/switch';
+
+interface PaymentMethod {
+  id: string;
+  label: string;
+  icon: string;
+  active: boolean;
+}
 
 const AdminSettings = () => {
   const [firebaseConfig, setFirebaseConfig] = useState({
@@ -21,6 +29,9 @@ const AdminSettings = () => {
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [paymentMethods, setPaymentMethods] = useState<PaymentMethod[]>([]);
+  const [newPaymentLabel, setNewPaymentLabel] = useState('');
+  const [newPaymentIcon, setNewPaymentIcon] = useState('');
   const { toast } = useToast();
 
   useEffect(() => {
@@ -31,6 +42,22 @@ const AdminSettings = () => {
     if (savedConfig) {
       setFirebaseConfig(JSON.parse(savedConfig));
       setIsConnected(true);
+    }
+
+    // Load payment methods
+    const savedPayments = localStorage.getItem('paymentMethods');
+    if (savedPayments) {
+      setPaymentMethods(JSON.parse(savedPayments));
+    } else {
+      // Default payment methods
+      const defaultMethods: PaymentMethod[] = [
+        { id: 'dinheiro', label: 'Dinheiro', icon: '💵', active: true },
+        { id: 'pix', label: 'PIX', icon: '📱', active: true },
+        { id: 'credito', label: 'Cartão de Crédito', icon: '💳', active: true },
+        { id: 'debito', label: 'Cartão de Débito', icon: '💳', active: true },
+      ];
+      setPaymentMethods(defaultMethods);
+      localStorage.setItem('paymentMethods', JSON.stringify(defaultMethods));
     }
   }, []);
 
@@ -132,6 +159,61 @@ const AdminSettings = () => {
     toast({
       title: 'Senha alterada',
       description: 'Sua senha foi atualizada com sucesso',
+    });
+  };
+
+  const togglePaymentMethod = (id: string) => {
+    const updated = paymentMethods.map(method =>
+      method.id === id ? { ...method, active: !method.active } : method
+    );
+    setPaymentMethods(updated);
+    localStorage.setItem('paymentMethods', JSON.stringify(updated));
+    
+    const method = updated.find(m => m.id === id);
+    toast({
+      title: method?.active ? 'Método Ativado' : 'Método Desativado',
+      description: `${method?.label} foi ${method?.active ? 'ativado' : 'desativado'} com sucesso`,
+    });
+  };
+
+  const addPaymentMethod = () => {
+    if (!newPaymentLabel.trim() || !newPaymentIcon.trim()) {
+      toast({
+        title: 'Erro',
+        description: 'Preencha o nome e o ícone do método de pagamento',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    const newMethod: PaymentMethod = {
+      id: newPaymentLabel.toLowerCase().replace(/\s+/g, '_'),
+      label: newPaymentLabel,
+      icon: newPaymentIcon,
+      active: true,
+    };
+
+    const updated = [...paymentMethods, newMethod];
+    setPaymentMethods(updated);
+    localStorage.setItem('paymentMethods', JSON.stringify(updated));
+    
+    setNewPaymentLabel('');
+    setNewPaymentIcon('');
+    
+    toast({
+      title: 'Método Adicionado',
+      description: `${newMethod.label} foi adicionado com sucesso`,
+    });
+  };
+
+  const removePaymentMethod = (id: string) => {
+    const updated = paymentMethods.filter(method => method.id !== id);
+    setPaymentMethods(updated);
+    localStorage.setItem('paymentMethods', JSON.stringify(updated));
+    
+    toast({
+      title: 'Método Removido',
+      description: 'Método de pagamento removido com sucesso',
     });
   };
 
@@ -292,51 +374,90 @@ const AdminSettings = () => {
               <CardHeader>
                 <CardTitle className="text-foreground">Métodos de Pagamento</CardTitle>
                 <CardDescription>
-                  Configure os métodos de pagamento aceitos na barbearia
+                  Configure os métodos de pagamento aceitos na barbearia. Ative/desative ou adicione novos métodos.
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between p-4 border border-border/50 rounded-sm">
-                    <div className="flex items-center gap-3">
-                      <span className="text-2xl">💵</span>
-                      <div>
-                        <p className="font-semibold text-foreground">Dinheiro</p>
-                        <p className="text-sm text-muted-foreground">Pagamento em espécie</p>
+                <div className="space-y-6">
+                  {/* Existing payment methods */}
+                  <div className="space-y-3">
+                    {paymentMethods.map((method) => (
+                      <div key={method.id} className="flex items-center justify-between p-4 border border-border/50 rounded-sm bg-background/50">
+                        <div className="flex items-center gap-3">
+                          <span className="text-2xl">{method.icon}</span>
+                          <div>
+                            <p className="font-semibold text-foreground">{method.label}</p>
+                            <p className="text-sm text-muted-foreground">
+                              {method.active ? 'Disponível para clientes' : 'Desativado'}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-4">
+                          <div className="flex items-center gap-2">
+                            <Switch
+                              checked={method.active}
+                              onCheckedChange={() => togglePaymentMethod(method.id)}
+                            />
+                            <span className={`text-sm font-semibold ${method.active ? 'text-green-500' : 'text-muted-foreground'}`}>
+                              {method.active ? 'Ativo' : 'Inativo'}
+                            </span>
+                          </div>
+                          {paymentMethods.length > 1 && (
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              onClick={() => removePaymentMethod(method.id)}
+                              className="text-destructive hover:text-destructive hover:bg-destructive/10"
+                            >
+                              <X className="h-4 w-4" />
+                            </Button>
+                          )}
+                        </div>
                       </div>
-                    </div>
-                    <div className="flex items-center gap-2 text-green-500">
-                      <CheckCircle2 className="h-5 w-5" />
-                      <span className="text-sm font-semibold">Ativo</span>
+                    ))}
+                  </div>
+
+                  {/* Add new payment method */}
+                  <div className="border-t border-border/50 pt-6">
+                    <h4 className="font-semibold text-foreground mb-4">Adicionar Novo Método</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="paymentLabel">Nome do Método</Label>
+                        <Input
+                          id="paymentLabel"
+                          placeholder="Ex: Vale Alimentação"
+                          value={newPaymentLabel}
+                          onChange={(e) => setNewPaymentLabel(e.target.value)}
+                          className="bg-background/80 border-border/50"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="paymentIcon">Ícone (Emoji)</Label>
+                        <Input
+                          id="paymentIcon"
+                          placeholder="Ex: 🎫"
+                          value={newPaymentIcon}
+                          onChange={(e) => setNewPaymentIcon(e.target.value)}
+                          className="bg-background/80 border-border/50"
+                          maxLength={2}
+                        />
+                      </div>
+                      <div className="flex items-end">
+                        <Button
+                          onClick={addPaymentMethod}
+                          className="w-full bg-accent hover:bg-accent/90 text-accent-foreground"
+                        >
+                          <Plus className="h-4 w-4 mr-2" />
+                          Adicionar
+                        </Button>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between p-4 border border-border/50 rounded-sm">
-                    <div className="flex items-center gap-3">
-                      <span className="text-2xl">📱</span>
-                      <div>
-                        <p className="font-semibold text-foreground">PIX</p>
-                        <p className="text-sm text-muted-foreground">Transferência instantânea</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2 text-green-500">
-                      <CheckCircle2 className="h-5 w-5" />
-                      <span className="text-sm font-semibold">Ativo</span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between p-4 border border-border/50 rounded-sm">
-                    <div className="flex items-center gap-3">
-                      <span className="text-2xl">💳</span>
-                      <div>
-                        <p className="font-semibold text-foreground">Cartões</p>
-                        <p className="text-sm text-muted-foreground">Crédito e Débito</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2 text-green-500">
-                      <CheckCircle2 className="h-5 w-5" />
-                      <span className="text-sm font-semibold">Ativo</span>
-                    </div>
+                  <div className="bg-muted/50 p-4 rounded-sm border border-border/50">
+                    <p className="text-sm text-muted-foreground">
+                      💡 <strong>Dica:</strong> Os métodos ativos aparecerão automaticamente no formulário de agendamento para os clientes escolherem.
+                    </p>
                   </div>
                 </div>
               </CardContent>
