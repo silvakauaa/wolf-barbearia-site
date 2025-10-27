@@ -117,6 +117,17 @@ All colors MUST be HSL.
     --shadow-elegant: 0 25px 60px -15px hsla(0 0% 0% / 0.1);
     --shadow-card: 0 10px 30px -5px hsla(0 0% 0% / 0.05);
   }
+
+  /* Ensure smooth theme transitions */
+  * {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  *:is([data-no-transition], [data-no-transition] *) {
+    transition: none !important;
+  }
 }
 
 @layer base {

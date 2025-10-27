@@ -1,73 +1,123 @@
-# Welcome to your Lovable project
+# 🐺 Wolf Barbearia - Sistema de Gestão e Agendamento
 
-## Project info
+Sistema completo de gestão e agendamento online para barbearias, desenvolvido com React, TypeScript e Tailwind CSS.
 
-**URL**: https://lovable.dev/projects/88b6856f-c903-4b05-a15c-3a45e1ecf1ca
+## ✨ Funcionalidades
 
-## How can I edit this code?
+### 🌐 Site Principal
+- **Hero Section** com animações e efeitos visuais profissionais
+- **Serviços** com preços e descrições detalhadas
+- **Equipe** com fotos e apresentação dos barbeiros
+- **Galeria** com carrossel de trabalhos realizados
+- **Horários de Funcionamento** com status em tempo real
+- **Sistema de Agendamento** integrado com WhatsApp
+  - Seleção de data e horário
+  - Escolha de forma de pagamento
+  - Validação de dados
+  - Envio automático via WhatsApp
+- **Contato** com informações e links para redes sociais
+- **Tema Claro/Escuro** com persistência
 
-There are several ways of editing your application.
+### 👨‍💼 Painel Administrativo (`/admin`)
+- **Login Protegido** com autenticação
+- **Dashboard** com métricas e gráficos
+- **Gestão de Fila** (Drag & Drop)
+- **Gestão de Clientes** com agendamentos recorrentes
+- **Gestão de Serviços, Agendamentos e Barbeiros**
+- **Configurações** (Firebase, Pagamentos, Segurança)
 
-**Use Lovable**
+## 🚀 Tecnologias
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/88b6856f-c903-4b05-a15c-3a45e1ecf1ca) and start prompting.
+- React 18 + TypeScript + Vite
+- Tailwind CSS + Shadcn/ui
+- React Router + React Query
+- Chart.js + Zod + Date-fns
 
-Changes made via Lovable will be committed automatically to this repo.
+## 📦 Instalação
 
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
+```bash
+# Clone o repositório
 git clone <YOUR_GIT_URL>
 
-# Step 2: Navigate to the project directory.
+# Entre na pasta
 cd <YOUR_PROJECT_NAME>
 
-# Step 3: Install the necessary dependencies.
-npm i
+# Instale as dependências
+npm install
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Inicie o servidor de desenvolvimento
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+## 🔐 Acesso Admin
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+- **URL:** `/admin`
+- **Senha padrão:** `admin123`
 
-**Use GitHub Codespaces**
+⚠️ **Altere a senha em** `/admin/settings` após o primeiro acesso!
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## 🌐 Deploy na Hostinger
 
-## What technologies are used for this project?
+Consulte o arquivo [DEPLOY.md](./DEPLOY.md) para instruções completas de deploy.
 
-This project is built with:
+**Resumo:**
+1. `npm run build`
+2. Upload do conteúdo de `dist/` para `public_html/`
+3. Certifique-se de que `.htaccess` está incluído
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+## 📝 Estrutura do Projeto
 
-## How can I deploy this project?
+```
+wolf-barbearia/
+├── src/
+│   ├── components/         # Componentes React
+│   │   ├── admin/          # Painel administrativo
+│   │   ├── ui/             # Componentes UI base
+│   │   └── wolf/           # Componentes do site
+│   ├── pages/              # Páginas da aplicação
+│   ├── lib/                # Utilitários
+│   └── index.css           # Design system
+├── public/                 # Assets estáticos
+└── DEPLOY.md              # Guia de deploy
+```
 
-Simply open [Lovable](https://lovable.dev/projects/88b6856f-c903-4b05-a15c-3a45e1ecf1ca) and click on Share -> Publish.
+## 🎨 Design System
 
-## Can I connect a custom domain to my Lovable project?
+Cores semânticas, gradientes personalizados, animações suaves e tema claro/escuro completo.
+Todos os tokens estão definidos em `src/index.css`.
 
-Yes, you can!
+## 📊 SEO e Performance
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+✅ Meta tags completas
+✅ Open Graph e Twitter Cards
+✅ Responsivo (mobile-first)
+✅ Lazy loading e compressão Gzip
+✅ Cache otimizado
+✅ Acessibilidade WCAG 2.1
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+## 📞 Contato
+
+- **Telefone/WhatsApp:** (63) 99198-8437
+- **Endereço:** R. Santa Catarina, 1295 - ABV II, Tocantinópolis - TO
+- **Instagram:** @wolfbarbearia
+
+---
+
+## Como editar este projeto
+
+**Use Lovable:**
+Visite [Lovable Project](https://lovable.dev/projects/88b6856f-c903-4b05-a15c-3a45e1ecf1ca)
+
+**Use sua IDE preferida:**
+Clone o repo, faça mudanças e dê push. As mudanças aparecerão no Lovable automaticamente.
+
+**Deploy:**
+Abra [Lovable](https://lovable.dev/projects/88b6856f-c903-4b05-a15c-3a45e1ecf1ca) e clique em Share → Publish.
+
+**Domínio customizado:**
+Navegue para Project > Settings > Domains e clique em Connect Domain.
+[Documentação](https://docs.lovable.dev/features/custom-domain)
+
+---
+
+Desenvolvido com ❤️ para a Wolf Barbearia

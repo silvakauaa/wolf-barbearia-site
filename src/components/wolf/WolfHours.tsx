@@ -69,7 +69,7 @@ const WolfHours = () => {
                     <span className="text-sm text-muted-foreground uppercase tracking-wider block mb-2">Segunda a Sábado</span>
                     <span className="text-2xl font-bold text-primary">9:00 - 20:00</span>
                   </div>
-                  <div className="w-3 h-3 rounded-full bg-green-500 animate-pulse" />
+                  <div className="w-3 h-3 rounded-full bg-primary animate-pulse" />
                 </div>
               </div>
               
@@ -79,7 +79,7 @@ const WolfHours = () => {
                     <span className="text-sm text-muted-foreground uppercase tracking-wider block mb-2">Domingo</span>
                     <span className="text-2xl font-bold">Fechado</span>
                   </div>
-                  <div className="w-3 h-3 rounded-full bg-red-500" />
+                  <div className="w-3 h-3 rounded-full bg-destructive" />
                 </div>
               </div>
             </div>

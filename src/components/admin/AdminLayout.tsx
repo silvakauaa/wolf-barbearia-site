@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
+import { ThemeToggle } from '@/components/ThemeToggle';
 
 interface AdminLayoutProps {
   children: ReactNode;
@@ -107,6 +108,10 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
 
           {/* Footer Actions */}
           <div className="p-4 border-t border-border space-y-2">
+            <div className="flex items-center justify-between px-4 py-2">
+              <span className="text-sm text-muted-foreground">Tema</span>
+              <ThemeToggle />
+            </div>
             <Button
               variant="outline"
               className="w-full justify-start"

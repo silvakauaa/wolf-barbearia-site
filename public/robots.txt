@@ -12,3 +12,11 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://wolfbarbearia.com.br/sitemap.xml
+
+# Disallow admin pages from search engines
+User-agent: *
+Disallow: /admin/
+Disallow: /admin/login
+Disallow: /admin/settings
