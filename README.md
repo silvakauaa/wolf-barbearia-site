@@ -4,6 +4,8 @@
 
 Site e sistema de agendamento para barbearia, com painel administrativo completo.
 
+[![Ver site no ar](https://img.shields.io/badge/Ver_site_no_ar-5ec4a3?style=for-the-badge&logo=googlechrome&logoColor=white)](https://silvakauaa.github.io/wolf-barbearia-site/)
+
 ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) ![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000000?style=flat-square&logo=shadcnui&logoColor=white)
 
 </div>
@@ -30,8 +32,8 @@ Mais do que um site: um sistema para a barbearia receber agendamentos online e g
 ## 🛠️ Rodando localmente
 
 ```bash
-git clone https://github.com/silvakauaa/pixelgrace-portfolio.git
-cd pixelgrace-portfolio
+git clone https://github.com/silvakauaa/wolf-barbearia-site.git
+cd wolf-barbearia-site
 npm install --legacy-peer-deps
 npm run dev
 ```
